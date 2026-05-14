@@ -1,16 +1,41 @@
-# React + Vite
+# Revenue NSW Enquiry Form
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple customer-facing enquiry form built with React, Redux Toolkit, React Hook Form, and Zod.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Customer enquiry form with required contact fields
+- React Hook Form for form state
+- Zod schema validation
+- Redux Toolkit slice for submitted enquiry data
+- Session storage persistence for the current browser session
+- Submitted details view after successful submission
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Solution architecture
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```mermaid
+flowchart LR
+  User[Customer] --> Form[React enquiry form]
+  Form --> RHF[React Hook Form]
+  RHF --> Zod[Zod validation schema]
+  Zod -->|Valid submit| Redux[Redux Toolkit enquiry slice]
+  Redux --> Summary[Submitted details view]
+  Redux --> Session[sessionStorage]
+  Session -->|Hydrate on reload| Redux
+```
+
+### Key files
+
+- `src/App.jsx` - form UI, validation schema, submission and summary view
+- `src/components/EnquiryForm.jsx` - customer form and Zod validation schema
+- `src/components/EnquirySummary.jsx` - submitted enquiry details view
+- `src/features/enquiry/enquirySlice.js` - Redux Toolkit slice for enquiry state
+- `src/store.js` - Redux store setup and session storage persistence
+- `src/main.jsx` - React app bootstrapped with the Redux provider
