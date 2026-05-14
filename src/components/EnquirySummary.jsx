@@ -3,6 +3,10 @@ import { clearEnquiry } from '../features/enquiry/enquirySlice'
 
 function EnquirySummary({ details }) {
   const dispatch = useDispatch()
+  const submittedDate = new Intl.DateTimeFormat('en-AU', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(details.submittedAt))
 
   function startNewEnquiry() {
     dispatch(clearEnquiry())
@@ -38,6 +42,10 @@ function EnquirySummary({ details }) {
         <div>
           <dt>Message</dt>
           <dd>{details.message}</dd>
+        </div>
+        <div>
+          <dt>Submitted</dt>
+          <dd>{submittedDate}</dd>
         </div>
       </dl>
 

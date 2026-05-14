@@ -54,7 +54,12 @@ function EnquiryForm() {
   })
 
   function onSubmit(data) {
-    dispatch(submitEnquiry(data))
+    dispatch(
+      submitEnquiry({
+        ...data,
+        submittedAt: new Date().toISOString(),
+      }),
+    )
     reset()
   }
 
