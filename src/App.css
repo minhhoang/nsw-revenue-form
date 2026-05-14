@@ -1,7 +1,8 @@
 .app-shell {
   width: min(100%, 1040px);
   margin: 0 auto;
-  padding: 48px 24px;
+  padding: 28px 16px;
+  box-sizing: border-box;
 }
 
 .intro {
@@ -32,13 +33,12 @@
 
 .enquiry-form,
 .summary {
-  padding: 28px;
+  padding: 20px;
 }
 
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: 1fr;
 }
 
 label {
@@ -143,8 +143,7 @@ dl {
 
 dl div {
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 16px;
+  grid-template-columns: 1fr;
   border-top: 1px solid var(--border);
   padding-top: 12px;
 }
@@ -160,18 +159,19 @@ dd {
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 720px) {
+@media (min-width: 768px) {
   .app-shell {
-    padding: 28px 16px;
+    padding: 48px 24px;
   }
 
   .form-grid,
   dl div {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 
   .enquiry-form,
   .summary {
-    padding: 20px;
+    padding: 30px;
   }
 }
