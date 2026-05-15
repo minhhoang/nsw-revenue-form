@@ -22,13 +22,18 @@ npm run dev
 
 ```mermaid
 flowchart LR
-  User[Customer] --> Form[React enquiry form]
+  User[Customer] --> App[App.jsx]
+  App --> Form[EnquiryForm.jsx]
   Form --> RHF[React Hook Form]
-  RHF --> Zod[Zod validation schema]
-  Zod -->|Valid submit| Redux[Redux Toolkit enquiry slice]
-  Redux --> Summary[Submitted details view]
-  Redux --> Session[sessionStorage]
-  Session -->|Hydrate on reload| Redux
+  RHF --> Zod[Zod validation]
+  Zod -->|Valid submit| Dispatch[dispatch submitEnquiry]
+  Dispatch --> Slice[Redux Toolkit enquiry slice]
+  Slice --> Store[Redux store]
+  Store --> Session[sessionStorage]
+  Store --> App
+  App --> Summary[EnquirySummary.jsx]
+  Session -->|Hydrate on reload| Store
+
 ```
 
 ### Key files
